@@ -24,7 +24,7 @@ export function TicketRow({ ticket }: TicketRowProps) {
   }
 
   return (
-    <div className={`${styles.row} ${triaged ? styles.triaged : ''}`}>
+    <div className={`${styles.row} ${triaged ? styles.triaged : ''}`} onClick={handleOpen} style={{ cursor: 'pointer' }}>
       <div className={styles.content}>
         <div className={styles.title}>{ticket.title}</div>
         <div className={styles.meta}>
@@ -41,11 +41,11 @@ export function TicketRow({ ticket }: TicketRowProps) {
           )}
         </div>
       </div>
-      <div className={styles.actions}>
+      <div className={styles.actions} onClick={(e) => e.stopPropagation()}>
         <button className={styles.actionButton} onClick={() => toggleTriage(ticket.id)} aria-label={triaged ? 'Mark as incomplete' : 'Mark as complete'} title={triaged ? 'Mark as incomplete' : 'Mark as complete'}>
           <TriageIcon />
         </button>
-        <button className={styles.actionButton} onClick={handleCopy} aria-label="Copy link" title="Copy link">
+        <button className={styles.actionButton} onClick={handleCopy} aria-label="Copy ticket number" title="Copy ticket number">
           <CopyIcon />
         </button>
         <button className={styles.actionButton} onClick={handleOpen} aria-label="Open in Jira" title="Open in Jira">
