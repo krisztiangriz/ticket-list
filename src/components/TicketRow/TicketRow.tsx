@@ -14,8 +14,9 @@ export function TicketRow({ ticket }: TicketRowProps) {
   const triaged = isTriaged(ticket.id)
 
   function handleCopy() {
-    navigator.clipboard.writeText(ticket.url)
-    show('Link copied to clipboard')
+    const digits = ticket.key.replace(/^.+-/, '')
+    navigator.clipboard.writeText(digits)
+    show('Ticket number copied')
   }
 
   function handleOpen() {

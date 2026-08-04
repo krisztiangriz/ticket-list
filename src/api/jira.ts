@@ -27,7 +27,8 @@ export async function fetchTickets(jql: string, instance: string): Promise<JiraT
 
   const data: JiraSearchResponse = await response.json()
 
-  const baseUrl = instance.startsWith('http') ? instance : `https://${instance}`
+  const raw = instance.startsWith('http') ? instance : `https://${instance}`
+  const baseUrl = raw.replace(/\/+$/, '')
 
   return data.issues.map((issue) => ({
     id: issue.id,
