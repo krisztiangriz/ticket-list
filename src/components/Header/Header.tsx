@@ -1,7 +1,5 @@
-import { SearchIcon, FilterIcon, MoreIcon } from '../Icons/Icons'
+import { SearchIcon, FilterIcon, SettingsIcon } from '../Icons/Icons'
 import { SearchBar } from '../SearchBar/SearchBar'
-import { ContextMenu } from '../ContextMenu/ContextMenu'
-import type { MenuEntry } from '../ContextMenu/ContextMenu'
 import styles from './Header.module.css'
 
 interface HeaderProps {
@@ -15,10 +13,6 @@ interface HeaderProps {
 }
 
 export function Header({ searchOpen, setSearchOpen, searchQuery, onSearchChange, onFilterOpen, onSettingsOpen, activeFilterCount }: HeaderProps) {
-  const menuItems: MenuEntry[] = [
-    { type: 'item', label: 'Settings', onClick: onSettingsOpen },
-  ]
-
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>
@@ -51,14 +45,9 @@ export function Header({ searchOpen, setSearchOpen, searchQuery, onSearchChange,
               <span className={styles.badge}>{activeFilterCount}</span>
             )}
           </button>
-          <ContextMenu
-            items={menuItems}
-            trigger={
-              <button className={styles.actionButton} aria-label="More" tabIndex={0}>
-                <MoreIcon />
-              </button>
-            }
-          />
+          <button className={styles.actionButton} onClick={onSettingsOpen} aria-label="Settings" tabIndex={0}>
+            <SettingsIcon />
+          </button>
         </div>
       </div>
 
