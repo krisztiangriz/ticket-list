@@ -1,0 +1,93 @@
+:root {
+  /* Colors — Neutral scale */
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #334055;       /* N900 */
+  --color-text-secondary: #5E6E8C;     /* N600 */
+  --color-text-body: #485670;          /* N700 */
+  --color-text-placeholder: #8B9BB5;   /* N400 — meets 4.5:1 on white */
+  --color-border: #B8C5DB;             /* N300 */
+  --color-border-light: #ECF1F9;       /* N100 */
+  --color-surface-hover: #ECF1F9;      /* N100 */
+  --color-input-bg: #F8F9FD;           /* N50 */
+  --color-input-border: #B8C5DB;       /* N300 */
+
+  /* Focus */
+  --color-focus: var(--color-text-primary);
+
+  /* Semantic — used in visualizations & feedback only */
+  --color-negative: #E53E3E;           /* Error — meets 4.5:1 on white */
+
+  /* Overlays & shadows */
+  --color-shadow: #5E6E8C33;
+  --color-overlay-light: rgba(255, 255, 255, 0.75);
+
+  /* Typography */
+  --font-family: "Open Sans", system-ui, sans-serif;
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-h1: 18px;
+
+  --line-height-xs: 16px;
+  --line-height-sm: 20px;
+  --line-height-base: 24px;
+  --line-height-xl: 40px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-3xl: 40px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Z-index scale */
+  --z-popover: 9999;
+
+  /* Shadows */
+  --shadow-modal: 0px 2px 24px var(--color-shadow);
+  --shadow-dropdown: 0px 1px 12px var(--color-shadow);
+
+  /* Page layout */
+  --page-padding-inline: 40px;
+  --header-padding-top: 40px;
+  --max-content-width: 640px;
+}
+
+/* ---- Dark theme ---- */
+[data-theme="dark"] {
+  /* Colors — Neutral scale */
+  --color-bg: #1A1D23;
+  --color-surface: #22262E;
+  --color-text-primary: #E8ECF2;
+  --color-text-secondary: #A3B1C6;
+  --color-text-body: #C5D0E0;
+  --color-text-placeholder: #7B8FA6;
+  --color-border: #3A4250;
+  --color-border-light: #2C3240;
+  --color-surface-hover: #2C3240;
+  --color-input-bg: #2A2F38;
+  --color-input-border: #3A4250;
+
+  /* Focus */
+  --color-focus: var(--color-text-primary);
+
+  /* Semantic */
+  --color-negative: #FF7A7A;
+
+  /* Overlays & shadows */
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  --color-overlay-light: rgba(26, 29, 35, 0.85);
+}

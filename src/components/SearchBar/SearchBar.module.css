@@ -1,0 +1,42 @@
+.container {
+  position: relative;
+  align-self: stretch;
+  z-index: 100;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  height: 32px;
+  color: var(--color-text-placeholder);
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--color-input-border);
+  outline: 2px solid var(--color-text-secondary);
+  outline-offset: 2px;
+}
+
+.inputWrapper input:focus-visible {
+  outline: none;
+}
+
+.input {
+  flex: 1;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  min-width: 0;
+  height: 100%;
+  color: var(--color-text-primary);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+}
