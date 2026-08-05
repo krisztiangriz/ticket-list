@@ -1,6 +1,7 @@
 import { CopyIcon, ExternalLinkIcon, TriageIcon } from '../Icons/Icons'
 import { useToast } from '../../hooks/useToast'
 import { useTriage } from '../../hooks/useTriage'
+import { useTicketUpdates } from '../../hooks/useTicketUpdates'
 import type { JiraTicket } from '../../types'
 import styles from './TicketRow.module.css'
 
@@ -11,7 +12,9 @@ interface TicketRowProps {
 export function TicketRow({ ticket }: TicketRowProps) {
   const { show } = useToast()
   const { isTriaged, toggleTriage } = useTriage()
+  const { getUpdateCount, markSeen } = useTicketUpdates()
   const triaged = isTriaged(ticket.id)
+  const updateCount = getUpdateCount(ticket.id)
 
   function handleCopy() {
     const digits = ticket.key.replace(/^.+-/, '')
@@ -20,6 +23,7 @@ export function TicketRow({ ticket }: TicketRowProps) {
   }
 
   function handleOpen() {
+    markSeen(ticket.id)
     window.open(ticket.url, '_blank', 'noopener')
   }
 
@@ -31,8 +35,12 @@ export function TicketRow({ ticket }: TicketRowProps) {
           <span>{ticket.key}</span>
           <span className={styles.separator}>|</span>
           <span>{ticket.status}</span>
-          <span className={styles.separator}>|</span>
-          <span>{ticket.commentCount} comment{ticket.commentCount !== 1 ? 's' : ''}</span>
+          {updateCount > 0 && (
+            <>
+              <span className={styles.separator}>|</span>
+              <span className={styles.updateCount}>{updateCount} update{updateCount !== 1 ? 's' : ''}</span>
+            </>
+          )}
           {triaged && (
             <>
               <span className={styles.separator}>|</span>

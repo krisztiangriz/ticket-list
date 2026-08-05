@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback, useEffect } from 'react'
 import { Header } from './components/Header/Header'
 import { TicketList } from './components/TicketList/TicketList'
 import { FilterModal } from './components/FilterModal/FilterModal'
@@ -10,6 +10,7 @@ import { useFilters } from './hooks/useFilters'
 import { useTriage } from './hooks/useTriage'
 import { useToast } from './hooks/useToast'
 import { useStickyScroll } from './hooks/useStickyScroll'
+import { useTicketUpdates } from './hooks/useTicketUpdates'
 import layout from './styles/layout.module.css'
 
 export function App() {
@@ -19,6 +20,14 @@ export function App() {
   const { triagedIds } = useTriage()
   const { toasts } = useToast()
   const { sentinelRef, isScrolled } = useStickyScroll()
+  const { processTickets, cleanupEntries } = useTicketUpdates()
+
+  useEffect(() => {
+    if (tickets.length > 0) {
+      processTickets(tickets)
+      cleanupEntries(tickets.map((t) => t.id))
+    }
+  }, [tickets])
 
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')

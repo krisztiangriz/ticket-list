@@ -7,7 +7,6 @@ interface JiraSearchResponse {
     fields: {
       summary: string
       status: { name: string }
-      comment: { total: number }
     }
   }>
 }
@@ -15,7 +14,7 @@ interface JiraSearchResponse {
 export async function fetchTickets(jql: string, instance: string): Promise<JiraTicket[]> {
   const params = new URLSearchParams({
     jql,
-    fields: 'summary,status,comment',
+    fields: 'summary,status',
     maxResults: '100',
   })
 
@@ -35,7 +34,6 @@ export async function fetchTickets(jql: string, instance: string): Promise<JiraT
     key: issue.key,
     title: issue.fields.summary,
     status: issue.fields.status.name,
-    commentCount: issue.fields.comment.total,
     url: `${baseUrl}/browse/${issue.key}`,
   }))
 }

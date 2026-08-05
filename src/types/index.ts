@@ -3,9 +3,15 @@ export interface JiraTicket {
   key: string
   title: string
   status: string
-  commentCount: number
   url: string
 }
+
+export interface TicketUpdateEntry {
+  lastPolled: { title: string; status: string }
+  updateCount: number
+}
+
+export type TicketUpdateMap = Record<string, TicketUpdateEntry>
 
 export interface JiraSettings {
   instance: string
