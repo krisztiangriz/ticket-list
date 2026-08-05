@@ -65,16 +65,14 @@
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  padding-left: var(--space-xl);
+  padding-left: var(--space-md);
   background: var(--color-surface);
-  box-shadow: -6px 0 8px 2px var(--color-surface);
   opacity: 0;
 }
 
 .row:hover .actions {
   opacity: 1;
   background: var(--color-surface-hover);
-  box-shadow: -6px 0 8px 2px var(--color-surface-hover);
 }
 
 .actionButton {
